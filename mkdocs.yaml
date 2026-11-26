@@ -1,7 +1,7 @@
 site_name: 自動運転 AI チャレンジ 2026
-site_url: https://automotiveaichallenge.github.io/aichallenge-documentation-racingkart/
+site_url: https://automotiveaichallenge.github.io/aichallenge-documentation-2026/
 site_description: "自動運転 AI チャレンジの公式ドキュメント。Autoware・ROS 2・AWSIM・Docker・自動運転車両 を用いたシミュレーション競技のルール、環境構築、仕様、基礎演習、End2End AI講座。 / Official documentation for the Autonomous Driving AI Challenge (Racing Kart): Autoware/ROS 2/AWSIM/Docker-based simulation rules, setup, specs, basic exercises, and AI guide."
-repo_url: https://github.com/AutomotiveAIChallenge/aichallenge-documentation-racingkart
+repo_url: https://github.com/AutomotiveAIChallenge/aichallenge-documentation-2026
 docs_dir: docs
 copyright: "&copy; 2026 TIER IV, Inc."
 use_directory_urls: false
