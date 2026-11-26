@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://automotiveaichallenge.github.io/aichallenge-documentation-2026/sitemap.xml

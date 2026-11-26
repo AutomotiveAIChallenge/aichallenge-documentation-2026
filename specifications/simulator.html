@@ -1,0 +1,4345 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="自動運転 AI チャレンジの公式ドキュメント。Autoware・ROS 2・AWSIM・Docker・自動運転車両 を用いたシミュレーション競技のルール、環境構築、仕様、基礎演習、End2End AI講座。 / Official documentation for the Autonomous Driving AI Challenge (Racing Kart): Autoware/ROS 2/AWSIM/Docker-based simulation rules, setup, specs, basic exercises, and AI guide.">
+      
+      
+      
+        <link rel="canonical" href="https://automotiveaichallenge.github.io/aichallenge-documentation-2026/specifications/simulator.html">
+      
+      
+        <link rel="prev" href="hardware.html">
+      
+      
+        <link rel="next" href="../course/index.html">
+      
+      
+        
+          <link rel="alternate" href="simulator.html" hreflang="ja">
+        
+          <link rel="alternate" href="../en/specifications/simulator.html" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>シミュレーター - 自動運転 AI チャレンジ 2026</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <script>
+    (function () {
+      if (typeof __md_get !== "function" || typeof __md_set !== "function") {
+        return;
+      }
+
+      // Keep consent/announce state shared across nested paths.
+      var sitePath = "/";
+      try {
+        sitePath = new URL("https://automotiveaichallenge.github.io/aichallenge-documentation-2026/").pathname || "/";
+      } catch (error) {}
+      if (!sitePath.endsWith("/")) {
+        sitePath += "/";
+      }
+
+      var canonicalScope = { pathname: sitePath };
+      var originalGet = __md_get;
+      var originalSet = __md_set;
+
+      function sharedKey(key) {
+        return key === "__consent" || key === "__announce";
+      }
+
+      __md_get = function (key, storage, scope) {
+        var value = originalGet(key, storage, scope);
+        if ((value === null || typeof value === "undefined") && sharedKey(key)) {
+          value = originalGet(key, storage, canonicalScope);
+          if ((value !== null && typeof value !== "undefined") && !scope) {
+            originalSet(key, value, storage);
+          }
+        }
+        return value;
+      };
+
+      __md_set = function (key, value, storage, scope) {
+        originalSet(key, value, storage, scope);
+        if (sharedKey(key)) {
+          originalSet(key, value, storage, canonicalScope);
+        }
+      };
+    })();
+  </script>
+  
+  
+    
+      <meta name="keywords" content="自動運転, 自動運転AIチャレンジ, 自動運転 AI チャレンジ 2026, レーシングカート, EVレーシングカート, Autoware, ROS 2, AWSIM, シミュレーション, Docker, LiDAR, 機械学習, AI, 競技ルール, 環境構築, Autonomous Driving, Racing Kart, Autonomous Driving AI Challenge, aichallenge, racingkart, aichallenge-racingkart, aichallenge-2026, aichallenge-2025, aichallenge-2024" />
+    
+  
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="非表示にします">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+              </button>
+            
+            
+  大会スポンサーを募集しています　<a href="https://www.jsae.or.jp/enquete/AI26_sponsor_registration/" class="md-button md-button--primary banner-button" target="_blank">お問い合わせはこちら</a>
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
+      
+    </div>
+    
+    
+  
+  
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../index.html" title="自動運転 AI チャレンジ 2026" class="md-header__button md-logo" aria-label="自動運転 AI チャレンジ 2026" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            自動運転 AI チャレンジ 2026
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              シミュレーター
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="言語切り替え">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="simulator.html" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../en/specifications/simulator.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AutomotiveAIChallenge/aichallenge-documentation-2026" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="タブ" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  競技概要
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting-started.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  はじめ方
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../setup/requirements.html" class="md-tabs__link">
+          
+  
+  
+  環境構築
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../development/development-guide.html" class="md-tabs__link">
+          
+  
+  
+  開発
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../competition/index.html" class="md-tabs__link">
+          
+  
+  
+  大会説明
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../vehicle/operation.html" class="md-tabs__link">
+          
+  
+  
+  実車両
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="interface.html" class="md-tabs__link">
+          
+  
+  
+  仕様
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../course/index.html" class="md-tabs__link">
+          
+  
+  
+  基礎演習
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../ai.html" class="md-tabs__link">
+          
+  
+  
+  AI講座
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../faq.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../community.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  コミュニティ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../contributing.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="自動運転 AI チャレンジ 2026" class="md-nav__button md-logo" aria-label="自動運転 AI チャレンジ 2026" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    自動運転 AI チャレンジ 2026
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AutomotiveAIChallenge/aichallenge-documentation-2026" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    競技概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    はじめ方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境構築
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    環境構築
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    推奨環境
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/introduction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境構築の流れ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/gpu-simulation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPUの設定・動作設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/update-environment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境のアップデート
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    開発
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/development-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発の進め方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/environment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境の説明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/commands.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コマンド一覧
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/main-module.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autowareの構成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/multiplay.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiplay（通信対戦）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/multiplay_lan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiplay（LAN内複数PC構成）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/development-ideas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発のアイデア
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    大会説明
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    大会説明
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../competition/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    大会説明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../competition/sw-class.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sim to Real部門 説明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../competition/submission.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sim to Real部門 提出手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../competition/ai-class.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End to End部門 説明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../competition/sim-finals.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIM決勝特設ページ（2026/9/19）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../competition/sim-finals-pc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIM 決勝 PC 環境説明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../competition/kart-finals.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実機決勝特設ページ（2026/9/20）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実車両
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    実車両
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle/operation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実機決勝での参加者操作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle/ecu-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECU の初期構築
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle/run.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実車両の起動
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle/remote.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    遠隔操作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vehicle/zenoh-server.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zenoh 中継サーバー
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    仕様
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    仕様
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="interface.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インターフェース
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hardware.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ハードウェア
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    シミュレーター
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="simulator.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    シミュレーター
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概要
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        起動方法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#launch-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        起動モード
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="起動モード">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#class-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        部門ごとのモード（E2E / S2R）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        画面説明
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        起動オプション
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="起動オプション">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        レース設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        制御・入力設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        センサ設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        シナリオ・リプレイ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        マルチプレイ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        オーディオ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        キーボード操作
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        トピック操作
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        車両（レーシングカート）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="車両（レーシングカート）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        パラメータ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="パラメータ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vehicle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vehicleコンポーネント
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rigidbody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rigidbodyコンポーネント
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#com" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CoM位置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        車両コライダー
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ホイールコライダー
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        センサ構成
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="センサ構成">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gnss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GNSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IMU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lidar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LiDAR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        カメラ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        アイテムシステム
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="アイテムシステム">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ブースト
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slow（減速）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修理アイテム
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        壁リカバリー
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        シミュレーションのライフサイクル
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        シナリオエディタ
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基礎演習
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基礎演習
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autoware 基礎演習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/vehicle.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. 車両インターフェース
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/velocity_planning.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. 速度計画
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/avoidance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03. 障害物回避
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/localization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04. 自己位置推定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI講座
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI講座
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI講座
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ml_sample/tiny_lidar_net.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TinyLidarNet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ml_sample/pilot_net.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PilotNet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ml_sample/soft_actor_critic.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soft Actor-Critic (Reinforcement Learning)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_5" id="__nav_9_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLM Planner
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    VLM Planner
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ml_sample/ai_sample_node_vlm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample ROS Node(VLM Planner)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ml_sample/vlm_setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup for VLM Planner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ml_sample/vlm_run.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLM Plannerの実行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_6" id="__nav_9_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VAD Planner
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    VAD Planner
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ml_sample/vad_setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup for VAD Planner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ml_sample/vad_run.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VAD Plannerの実行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ml_sample/algorithms.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ml_sample/faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI講座に関するFAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コミュニティ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概要
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        起動方法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#launch-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        起動モード
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="起動モード">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#class-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        部門ごとのモード（E2E / S2R）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        画面説明
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        起動オプション
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="起動オプション">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        レース設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        制御・入力設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        センサ設定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        シナリオ・リプレイ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        マルチプレイ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        オーディオ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        キーボード操作
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        トピック操作
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        車両（レーシングカート）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="車両（レーシングカート）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        パラメータ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="パラメータ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vehicle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vehicleコンポーネント
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rigidbody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rigidbodyコンポーネント
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#com" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CoM位置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        車両コライダー
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ホイールコライダー
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        センサ構成
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="センサ構成">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gnss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GNSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#imu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IMU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lidar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LiDAR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        カメラ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        アイテムシステム
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="アイテムシステム">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ブースト
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slow（減速）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修理アイテム
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        壁リカバリー
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        シミュレーションのライフサイクル
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        シナリオエディタ
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="ナビゲーション" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../index.html" class="md-path__link">
+        
+  <span class="md-ellipsis">
+    競技概要
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="interface.html" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    仕様
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="_1">シミュレーター</h1>
+<h2 id="_2">概要</h2>
+<p>このページではAIチャレンジで使用されるシミュレーターの仕様について説明します。</p>
+<p>シミュレーターは、Autowareのためのオープンソース自動運転シミュレーター「<a href="https://github.com/tier4/AWSIM">AWSIM</a>」をベースとして作成されています。</p>
+<h2 id="_3">起動方法</h2>
+<p><code>make dev</code> などでシミュレーターはAutowareと一緒に自動的に起動します。シミュレーターを単体で起動したい場合は <code>make simulator</code> を使用します。</p>
+<h2 id="launch-modes">起動モード</h2>
+<p>用途ごとに起動モードが用意されており、実体は <code>aichallenge/simulator_scripts/&lt;モード名&gt;.sh</code> です。<strong>起動引数の正本は各スクリプト</strong>なので、設定を変えたいときはこのファイルを直接編集してください。</p>
+<ul>
+<li><code>make simulator-&lt;モード名&gt;</code> … AWSIM のみ起動します（例: <code>make simulator-e2e-final</code>）</li>
+<li><code>make dev</code> / <code>make e2e</code> / <code>make eval</code> / <code>make gate1</code>〜<code>gate3</code> … AWSIM と Autoware をまとめて起動します</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>モード</th>
+<th>起動コマンド</th>
+<th>用途</th>
+<th>主な設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dev</code></td>
+<td><code>make dev</code>（<code>dev2</code>〜<code>dev4</code> で複数台）</td>
+<td>開発 / S2R 練習</td>
+<td>1台（引数で N 台）・周回/時間 無制限・カメラ/LiDAR off</td>
+</tr>
+<tr>
+<td><code>e2e</code></td>
+<td><code>make e2e</code></td>
+<td>E2E 練習（提出前の確認もこれ）</td>
+<td>1台 + NPC 2台・6周・タイムアウト実質なし・カメラ/LiDAR cpu</td>
+</tr>
+<tr>
+<td><code>e2e-final</code></td>
+<td><code>make simulator-e2e-final</code></td>
+<td>E2E 決勝</td>
+<td>4台・6周・420秒・sync開始・ハンディキャップ/ランキング on・エンジン音 on</td>
+</tr>
+<tr>
+<td><code>s2r-final</code></td>
+<td><code>make simulator-s2r-final</code></td>
+<td>S2R 決勝</td>
+<td>4台・6周・420秒・sync開始・ハンディキャップ/ランキング on・エンジン音 on・オーバーテイクレーン on</td>
+</tr>
+<tr>
+<td><code>eval</code></td>
+<td><code>make eval</code></td>
+<td>評価（提出時と同じ条件）</td>
+<td>1台・6周・600秒・sync開始</td>
+</tr>
+<tr>
+<td><code>parallel</code></td>
+<td><code>make simulator-parallel</code></td>
+<td>複数台レース</td>
+<td>3台・6周・600秒・sync開始</td>
+</tr>
+<tr>
+<td><code>gate</code></td>
+<td><code>make gate1</code>〜<code>make gate3</code></td>
+<td>セーフティゲートのテスト</td>
+<td>1台・シナリオ別</td>
+</tr>
+<tr>
+<td><code>multiplay-host</code> / <code>multiplay-client</code></td>
+<td><code>make simulator-multiplay-host</code> など</td>
+<td>通信対戦（<a href="../development/multiplay.html">Multiplay</a>）</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>simulator</code>（既定）</td>
+<td><code>make simulator</code></td>
+<td>引数なしの素起動</td>
+<td>起動時UIで設定を選択</td>
+</tr>
+</tbody>
+</table>
+<h3 id="class-modes">部門ごとのモード（E2E / S2R）</h3>
+<p>部門ごとに <strong>練習 → 決勝</strong> の2モードがあり、違いはセンサー構成と、車両数・ハンディキャップ・ランキングだけです。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>E2E 部門</th>
+<th>S2R 部門</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>課題</td>
+<td>End-to-End（カメラ・LiDAR から直接制御）</td>
+<td>Sim-to-Real（実車移行を前提）</td>
+</tr>
+<tr>
+<td>カメラ / LiDAR</td>
+<td><code>cpu</code>（有効）</td>
+<td><code>off</code></td>
+</tr>
+<tr>
+<td>IMU / GNSS / V2X</td>
+<td><code>off</code>（明示的に無効化）</td>
+<td>有効</td>
+</tr>
+<tr>
+<td>練習</td>
+<td><code>e2e</code></td>
+<td><code>dev</code></td>
+</tr>
+<tr>
+<td>決勝</td>
+<td><code>e2e-final</code></td>
+<td><code>s2r-final</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>センサーの on/off がそのまま部門の違いです。E2E 部門ではカメラ・LiDAR 以外の情報を使わないため、<code>e2e.sh</code> / <code>e2e-final.sh</code> では <code>--imu off --gnss off --v2x off</code> を明示しています。</li>
+<li><strong>S2R の練習には <code>dev</code> をそのまま使います</strong>。練習に必要な条件（カメラ・LiDAR off、ハンディキャップ・ランキング off、無制限走行）を <code>dev</code> が満たしているため、S2R 専用の練習モードはありません。</li>
+<li><strong>E2E の練習と提出前の確認も <code>e2e</code> の1モードにまとめています</strong>。提出物の評価そのものは <code>make eval</code>（<code>eval</code> モード）と同じ条件で行われます。</li>
+<li>練習モードは周回数・タイムアウトを無制限（<code>e2e</code> は <code>--timeout 10000000.0</code>、<code>dev</code> はさらに <code>--laps unlimited</code>）にしてあり、途中で止まらずに走り続けられます。時間制限つきで確認したい場合は決勝モードか <code>make eval</code> を使ってください。</li>
+<li>練習は <code>count</code> 開始（全車が接地してから自動でカウントダウン。<code>e2e</code> はカウント0秒で即スタート）、決勝は <code>sync</code> 開始（<code>/admin/awsim/start</code> を待って一斉スタート）です。</li>
+<li><code>e2e</code> は <code>--start-random on</code> で開始位置が毎回変わるため、特定のスタート位置に依存しない挙動を確認できます。決勝は公平性のため固定です。</li>
+<li>エンジン音（<code>--sound</code>）は決勝の2モードのみ on です。練習モードや評価（<code>make eval</code>）では off にしてあります。</li>
+<li><strong>オーバーテイクレーン（<code>--overtaking-lane</code>）は <code>s2r-final</code> のみ on</strong> です。<a href="../competition/sw-class.html#overtake-lane">ルール</a>と同じ条件で練習する場合は <code>make simulator-s2r-final</code> で AWSIM を起動し、別ターミナルで <code>make autoware-simulator</code> を実行します。<code>make dev</code> で判定を試したい場合は <code>dev.sh</code> の <code>--overtaking-lane off</code> を <code>on</code> に書き換えてください。</li>
+</ul>
+<h2 id="_4">画面説明</h2>
+<p><code>make simulator</code> で起動した場合、設定画面が表示されます。後述の起動オプション相当の設定をGUIで行うことが可能です。設定が出来たら「Start」をクリックします。</p>
+<p><img alt="awsim-top.png" src="images/awsim-top.png" /></p>
+<p>設定画面の LOCAL 欄では、車両ごとのブースト回数と Slow 回数を選べます。</p>
+<p><img alt="awsim_startup_boost_slow" src="../assets/awsim_startup_boost_slow.jpg" /></p>
+<p><code>make dev</code> で起動した場合、AutowareとともにAWSIMが起動して直接シミュレーション画面が表示されます。</p>
+<ul>
+<li>画面左上のA/Mボタンをクリックするとモード切替ができます（自動/手動）<ul>
+<li>手動モード中は、後述のキーボード操作によって運転が可能です</li>
+</ul>
+</li>
+<li>画面左上のD/Rボタンをクリックするとギア切替ができます（前進/後進）</li>
+<li>画面左上の緑の上向き二重矢印ボタンをクリックするとターボブーストがかかります。矢印の後ろの数値は残りのターボブースト数です</li>
+<li>画面左上の黄色の下向き二重矢印ボタンをクリックすると Slow（減速）を使います。矢印の後ろの数値は残りの Slow 数です</li>
+<li>画面右上のTOPボタンをクリックすると設定画面が表示されます</li>
+</ul>
+<p><img alt="awsim_hud_race" src="../assets/awsim_hud_race.jpg" /></p>
+<p>HUD の見方とブースト・Slow のルールは<a href="../competition/sw-class.html">ルール</a>を参照してください。</p>
+<h2 id="_5">起動オプション</h2>
+<p>AWSIMはコマンドライン引数で動作を制御でき、起動スクリプト（<code>simulator_scripts/dev.sh</code> など）内で指定しています。AWSIMの設定は起動オプションの他、GUI画面からも変更可能です。</p>
+<p>ここではシミュレーター単体の起動オプションを記載しています。実際の大会・開発環境での設定値は、起動スクリプトや運営発表のルールを参照してください。なお、ここでは実際の大会・開発環境では未使用のオプションも含んでいます。</p>
+<h3 id="_6">レース設定</h3>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--timeout</td>
+<td>float</td>
+<td>600.0</td>
+<td>セッションのタイムアウト（秒）を設定します。</td>
+</tr>
+<tr>
+<td>--laps</td>
+<td>int/string</td>
+<td>6</td>
+<td>周回数を設定します。<code>unlimited</code>/<code>inf</code>/<code>0</code>で無制限。</td>
+</tr>
+<tr>
+<td>--vehicles</td>
+<td>int</td>
+<td>4</td>
+<td>アクティブ車両数（1, 2, 4）を設定します。</td>
+</tr>
+<tr>
+<td>--npcs</td>
+<td>int</td>
+<td>0</td>
+<td>NPC車両数（0〜3）を設定します。</td>
+</tr>
+<tr>
+<td>--boosts</td>
+<td>int</td>
+<td>2</td>
+<td>加速アイテムの使用可能数（0〜5）を設定します。設定画面では無限も選べます。</td>
+</tr>
+<tr>
+<td>--slowdowns</td>
+<td>int</td>
+<td>1</td>
+<td>Slow（減速）アイテムの使用可能数（0〜5）を設定します。</td>
+</tr>
+<tr>
+<td>--collisions</td>
+<td>bool</td>
+<td>false</td>
+<td>車両同士の衝突判定の有効/無効を設定します。</td>
+</tr>
+<tr>
+<td>--wall-recovery</td>
+<td>bool</td>
+<td>true</td>
+<td>壁リカバリー機能の有効/無効を設定します。</td>
+</tr>
+<tr>
+<td>--ranking</td>
+<td>bool</td>
+<td>false</td>
+<td>ランキング表示の有効/無効を設定します。</td>
+</tr>
+<tr>
+<td>--handicap</td>
+<td>bool</td>
+<td>false</td>
+<td>順位に応じたハンディキャップの有効/無効を設定します。</td>
+</tr>
+<tr>
+<td>--start-random</td>
+<td>bool</td>
+<td>false</td>
+<td>開始位置のランダム化の有効/無効を設定します。</td>
+</tr>
+<tr>
+<td>--overtaking-lane</td>
+<td>bool</td>
+<td>false</td>
+<td>オーバーテイクレーンのBLOCKペナルティ判定の有効/無効を設定します（<a href="../competition/sw-class.html#overtake-lane">ルール</a>）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_7">制御・入力設定</h3>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--steer-source</td>
+<td>string</td>
+<td>ackermann</td>
+<td>操舵入力方式。<code>ackermann</code>/<code>actuation</code>/<code>actuation-longitudinal-only</code>。</td>
+</tr>
+<tr>
+<td>--control-mode</td>
+<td>string</td>
+<td>ackermann</td>
+<td><code>--steer-source</code>のエイリアス。</td>
+</tr>
+<tr>
+<td>--start-mode</td>
+<td>string</td>
+<td>off</td>
+<td>開始方式。<code>off</code>/<code>sync</code>/<code>count</code>。</td>
+</tr>
+<tr>
+<td>--start-count-seconds</td>
+<td>int</td>
+<td>10</td>
+<td>カウントダウン開始時間（秒、0〜10）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">センサ設定</h3>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--camera</td>
+<td>off/cpu/gpu</td>
+<td>gpu</td>
+<td>カメラセンサ。<code>gpu</code>/<code>cpu</code> で有効化、<code>off</code> で無効化します。</td>
+</tr>
+<tr>
+<td>--lidar</td>
+<td>off/cpu/gpu</td>
+<td>cpu</td>
+<td>LiDARセンサ。<code>gpu</code>/<code>cpu</code> で有効化、<code>off</code> で無効化します。</td>
+</tr>
+<tr>
+<td>--imu</td>
+<td>bool</td>
+<td>on</td>
+<td>IMU（<code>/sensing/imu/imu_raw</code>）の有効/無効を設定します。</td>
+</tr>
+<tr>
+<td>--gnss</td>
+<td>bool</td>
+<td>on</td>
+<td>GNSS（<code>/sensing/gnss/nav_sat_fix</code>）の有効/無効を設定します。<code>off</code> の車両は <code>/v2x/vehicle_positions</code> からも消えます。</td>
+</tr>
+<tr>
+<td>--v2x</td>
+<td>bool</td>
+<td>on</td>
+<td>V2X車両位置共有（<code>/v2x/vehicle_positions</code>）の有効/無効を設定します。</td>
+</tr>
+<tr>
+<td>-headless</td>
+<td>フラグ</td>
+<td>（未指定）</td>
+<td>Unity標準のヘッドレス起動フラグ（シングルダッシュ）。指定するとカメラ・LiDARセンサを無効化し、描画なしで軽量に実行します。</td>
+</tr>
+</tbody>
+</table>
+<p><code>/v2x/vehicle_positions</code> には実車を模した伝送遅延が入っています。遅延は車両ごとに 100〜200 ms（平均 150 ms・標準偏差 25 ms）の範囲で与えられ、publish のたびに更新されます。配列の <code>header.stamp</code> をそのまま使って他車速度を求めると値が乱れるため、遅延を前提とした実装（受信位置の外挿、古いデータの破棄、余裕距離の確保）を行ってください。</p>
+<h3 id="_9">シナリオ・リプレイ</h3>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--scenario</td>
+<td>string</td>
+<td></td>
+<td>シナリオファイル（YAML）を指定します。</td>
+</tr>
+<tr>
+<td>--vehicle-poses</td>
+<td>string</td>
+<td></td>
+<td>車両配置のYAMLファイルを指定します。</td>
+</tr>
+<tr>
+<td>--replay0</td>
+<td>string</td>
+<td></td>
+<td>以前の走行ログを読み込み別車両として再生します。</td>
+</tr>
+<tr>
+<td>--json_path</td>
+<td>string</td>
+<td></td>
+<td>JSON設定ファイルのパスを指定します。</td>
+</tr>
+</tbody>
+</table>
+<p>リプレイのログには <code>result-details.json</code> を使用します。また、リプレイは <code>--replay0</code> から <code>--replay9</code> まで10台の車両に対応しています。</p>
+<h3 id="_10">マルチプレイ</h3>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--multiplay</td>
+<td>string</td>
+<td></td>
+<td>マルチプレイモード。<code>server</code>/<code>client</code>/<code>host</code>。</td>
+</tr>
+<tr>
+<td>--multiplay-address</td>
+<td>string</td>
+<td>localhost</td>
+<td>接続先サーバーアドレス。</td>
+</tr>
+<tr>
+<td>--multiplay-port</td>
+<td>int</td>
+<td>50051</td>
+<td>通信ポート番号。</td>
+</tr>
+<tr>
+<td>--multiplay-name</td>
+<td>string</td>
+<td></td>
+<td>プレイヤー名。</td>
+</tr>
+<tr>
+<td>--multiplay-send-hz</td>
+<td>float</td>
+<td>50.0</td>
+<td>送信更新頻度（Hz）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_11">オーディオ</h3>
+<table>
+<thead>
+<tr>
+<th>オプション</th>
+<th>型</th>
+<th>デフォルト</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--sound</td>
+<td>bool</td>
+<td>true</td>
+<td>エンジンサウンドの有効/無効を設定します。</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">真偽値オプション</p>
+<p>真偽値オプションは <code>1</code>/<code>true</code>/<code>on</code>/<code>enable</code>/<code>enabled</code> または <code>0</code>/<code>false</code>/<code>off</code>/<code>disable</code>/<code>disabled</code> を受け付けます。</p>
+</div>
+<h2 id="_12">キーボード操作</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>キー</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>アクセル</td>
+<td>Arrow Up</td>
+</tr>
+<tr>
+<td>ブレーキ</td>
+<td>Arrow Down</td>
+</tr>
+<tr>
+<td>ステアリング</td>
+<td>Arrow Left, Right</td>
+</tr>
+<tr>
+<td>ギア (D/R/N/P)</td>
+<td>D / R / N / P</td>
+</tr>
+<tr>
+<td>ターボブースト</td>
+<td>1 / 2 / 3 / 4</td>
+</tr>
+</tbody>
+</table>
+<p>ターボブーストは、車両番号に対応する数字キー（1〜4）で操作します。</p>
+<h2 id="_13">トピック操作</h2>
+<p>自動運転プログラムからAWSIMとやり取りするためにはトピックを使います。トピック仕様は<a href="interface.html">インターフェース</a>をご参考ください。</p>
+<h2 id="_14">車両（レーシングカート）</h2>
+<p>車両はAWSIMにおける[EGO Vehicle]の仕様に準拠しており、実際のレーシングカートに近いスペックで作成されています。</p>
+<p><img alt="vehicle-appearance" src="images/vehicle-appearance.png" /></p>
+<h3 id="_15">パラメータ</h3>
+<p>車両のパラメータを以下の表にまとめています。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>車両重量</td>
+<td>160 kg</td>
+</tr>
+<tr>
+<td>全長</td>
+<td>200 cm</td>
+</tr>
+<tr>
+<td>全幅</td>
+<td>145 cm</td>
+</tr>
+<tr>
+<td>ホイールベース</td>
+<td>108.7 cm</td>
+</tr>
+<tr>
+<td>前輪タイヤ直径</td>
+<td>24 cm</td>
+</tr>
+<tr>
+<td>前輪タイヤ幅</td>
+<td>13 cm</td>
+</tr>
+<tr>
+<td>前輪ホイールトレッド</td>
+<td>93 cm</td>
+</tr>
+<tr>
+<td>後輪タイヤ直径</td>
+<td>24 cm</td>
+</tr>
+<tr>
+<td>後輪タイヤ幅</td>
+<td>18 cm</td>
+</tr>
+<tr>
+<td>後輪ホイールトレッド</td>
+<td>112 cm</td>
+</tr>
+<tr>
+<td>最大ステアリング転舵角</td>
+<td>80 °</td>
+</tr>
+<tr>
+<td>駆動時最大加速度</td>
+<td>3.2 m/s^2</td>
+</tr>
+</tbody>
+</table>
+<h4 id="vehicle">Vehicleコンポーネント</h4>
+<p>Vehicleコンポーネントの設定内容を以下の表にまとめています。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use Inertia</td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>Physics Settings (experimental)</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Sleep Velocity Threshold</td>
+<td>0.02</td>
+</tr>
+<tr>
+<td>Sleep Time Threshold</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Skidding Cancel Rate</td>
+<td>0.236</td>
+</tr>
+<tr>
+<td><strong>Input Settings</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Max Steer Angle Input</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Max Acceleration Input</td>
+<td>1.5</td>
+</tr>
+</tbody>
+</table>
+<h4 id="rigidbody">Rigidbodyコンポーネント</h4>
+<p>Rigidbodyコンポーネントの設定内容を以下の表にまとめています。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mass</td>
+<td>160</td>
+</tr>
+<tr>
+<td>Drag</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Angular Drag</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="com">CoM位置</h3>
+<p>CoM(Center of Mass)は、車両Rigidbodyの質量中心です。CoM位置は、車両の中心かつ車輪軸の高さに設定されています。</p>
+<p><strong>側面図:</strong>
+<img alt="side-view-of-com" src="images/side-view-of-com.png" /></p>
+<p><strong>上面図:</strong>
+<img alt="top-view-of-com" src="images/top-view-of-com.png" /></p>
+<h3 id="_16">車両コライダー</h3>
+<p>車両コライダーは、車両と他オブジェクトやチェックポイントとの接触判定に利用されます。車両コライダーは車両オブジェクトのメッシュをベースとして作成されています。</p>
+<p><img alt="body-collider" src="images/body-collider.png" /></p>
+<h3 id="_17">ホイールコライダー</h3>
+<p>車両には各車輪に1つずつ、合計4つのホイールコライダーが設定されており、等価二輪モデルではなく四輪モデルでの車両シミュレーションが行われています。</p>
+<p><img alt="wheel-collider" src="images/wheel-collider.png" /></p>
+<p>ホイールコライダーは以下のように設定されています。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mass</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Radius</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>Wheel Damping Rate</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>Suspension Distance</td>
+<td>0.001</td>
+</tr>
+<tr>
+<td><strong>Suspension Spring</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Spring (N/m)</td>
+<td>35000</td>
+</tr>
+<tr>
+<td>Damper (N*s/m)</td>
+<td>3500</td>
+</tr>
+<tr>
+<td>Target Position</td>
+<td>0.01</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_18">センサ構成</h3>
+<h4 id="gnss">GNSS</h4>
+<p>GNSSは車両のベースリンクに対して以下の位置に取り付けられています。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x</td>
+<td>0.0 m</td>
+</tr>
+<tr>
+<td>y</td>
+<td>0.0 m</td>
+</tr>
+<tr>
+<td>z</td>
+<td>0.0 m</td>
+</tr>
+<tr>
+<td>roll</td>
+<td>0.0 rad</td>
+</tr>
+<tr>
+<td>pitch</td>
+<td>0.0 rad</td>
+</tr>
+<tr>
+<td>yaw</td>
+<td>0.0 rad</td>
+</tr>
+</tbody>
+</table>
+<h4 id="imu">IMU</h4>
+<p>IMUは車両のベースリンクに対して以下の位置に取り付けられています。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x</td>
+<td>0.0 m</td>
+</tr>
+<tr>
+<td>y</td>
+<td>0.0 m</td>
+</tr>
+<tr>
+<td>z</td>
+<td>0.0 m</td>
+</tr>
+<tr>
+<td>roll</td>
+<td>0.0 rad</td>
+</tr>
+<tr>
+<td>pitch</td>
+<td>0.0 rad</td>
+</tr>
+<tr>
+<td>yaw</td>
+<td>0.0 rad</td>
+</tr>
+</tbody>
+</table>
+<h4 id="lidar">LiDAR</h4>
+<p>2D LiDARセンサが車両に搭載されています。<code>/sensing/lidar/scan</code>トピックで<code>sensor_msgs/msg/LaserScan</code>型のデータを配信します。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スキャン点数</td>
+<td>750点</td>
+</tr>
+<tr>
+<td>視野角</td>
+<td>約180°（前方。<code>angle_min</code> -1.5666 rad 〜 <code>angle_max</code> 1.5708 rad）</td>
+</tr>
+<tr>
+<td>角度分解能</td>
+<td>約0.24°（<code>angle_increment</code> 0.00419 rad）</td>
+</tr>
+<tr>
+<td>最大検出距離</td>
+<td>25 m</td>
+</tr>
+<tr>
+<td>配信周期</td>
+<td>20 Hz</td>
+</tr>
+<tr>
+<td>型</td>
+<td>2D LaserScan</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_19">カメラ</h4>
+<p>RGBカメラが車両に搭載されています。<code>/sensing/camera/image_raw</code>トピックで画像データを、<code>/sensing/camera/camera_info</code>トピックでカメラ内部パラメータを配信します。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解像度</td>
+<td>384 × 256 px（幅 × 高さ）</td>
+</tr>
+<tr>
+<td>エンコーディング</td>
+<td><code>bgr8</code></td>
+</tr>
+<tr>
+<td>配信周期</td>
+<td>約10 Hz</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_20">アイテムシステム</h2>
+<p>シミュレータにはレースを戦略的にするためのアイテムシステムが実装されています。</p>
+<h3 id="_21">ブースト</h3>
+<p>一時的に加速性能が向上するアイテムを使用可能です。
+実機決勝大会では出てこない想定ですが、シミュレーションでは様々な環境で試行錯誤していただきたいため、導入しております。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加速度</td>
+<td>0.5 m/s²</td>
+</tr>
+<tr>
+<td>持続時間</td>
+<td>10 秒</td>
+</tr>
+</tbody>
+</table>
+<p>なお、実機では柵を越えないよう安全対策として電圧を下げております。
+電圧下げを解除するためのアイテムとしての位置づけです。</p>
+<h3 id="slow">Slow（減速）</h3>
+<p>使用者以外の全車両の速度を一時的に制限するアイテムです。シミュレーションのみで使用できます。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>速度制限</td>
+<td>10 km/h</td>
+</tr>
+<tr>
+<td>持続時間</td>
+<td>10 秒</td>
+</tr>
+<tr>
+<td>使用回数</td>
+<td>既定 1 回（<code>--slowdowns</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>使用条件（効果中は全員使用不可、1位は使用不可など）と、ブーストとの関係は<a href="../competition/sw-class.html">ルール</a>を参照してください。発動は <code>/awsim/cmd</code> の index 1 で行います（<a href="interface.html#awsimcmd">インターフェース</a>）。</p>
+<h3 id="_22">修理アイテム</h3>
+<p>コース上の修理アイテムを取得すると、車両のCondition値が40回復します。2026年は未実装です。</p>
+<h2 id="_23">壁リカバリー</h2>
+<p>壁に衝突した際、車両の速度が0.5m/sを超えている場合に自動で方向修正が行われます。</p>
+<table>
+<thead>
+<tr>
+<th><strong>項目</strong></th>
+<th><strong>値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>発動条件</td>
+<td>壁衝突時かつ速度 &gt; 0.5 m/s</td>
+</tr>
+<tr>
+<td>修正時間</td>
+<td>1 秒</td>
+</tr>
+<tr>
+<td>修正角速度</td>
+<td>180 °/s</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_24">シミュレーションのライフサイクル</h2>
+<pre class="mermaid"><code>sequenceDiagram
+    participant User as ユーザー
+    participant AWSIM as AWSIM
+    participant Autoware as Autoware
+
+    User-&gt;&gt;AWSIM: make dev / make eval
+    AWSIM-&gt;&gt;AWSIM: SelectMode
+    AWSIM-&gt;&gt;AWSIM: PlayStart
+    AWSIM-&gt;&gt;Autoware: /admin/awsim/state: "Ready"
+    Autoware-&gt;&gt;AWSIM: /admin/awsim/start: true
+    AWSIM-&gt;&gt;AWSIM: WaitStart → Start
+    AWSIM-&gt;&gt;Autoware: /awsim/state: "Start"
+
+    loop 各ラップ
+        Autoware-&gt;&gt;AWSIM: /control/command/control_cmd
+        AWSIM-&gt;&gt;Autoware: /awsim/status (7フィールド)
+        AWSIM-&gt;&gt;AWSIM: LapComplete
+    end
+
+    AWSIM-&gt;&gt;Autoware: /awsim/state: "Finish"
+    AWSIM-&gt;&gt;AWSIM: FinishAll → Terminate</code></pre>
+<h2 id="_25">シナリオエディタ</h2>
+<ul>
+<li>シナリオエディタでは、コース上に様々な障害物を配置することが出来ます。これによって、多様なシーンを再現することが出来ます。シナリオエディタを開くためには、設定画面上で右下の「Scenario Editor」をクリックします。</li>
+<li>障害物の配置が完了したら、「Save &amp; Start」で作成したシナリオ上で走行が可能です。</li>
+<li>yamlファイルとして保存して、後ほど設定画面から読み込むことも可能です。</li>
+<li>操作：<ul>
+<li>移動：キーボード（ASDW）</li>
+<li>視点切り替え：マウス右ドラッグ、スクロール</li>
+<li>オブジェクト操作：マウス左クリック</li>
+</ul>
+</li>
+</ul>
+<p><img alt="awsim-scenario.png" src="images/awsim-scenario.png" /></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="hardware.html" class="md-footer__link md-footer__link--prev" aria-label="前: ハードウェア">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                ハードウェア
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../course/index.html" class="md-footer__link md-footer__link--next" aria-label="次: Autoware 基礎演習">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                Autoware 基礎演習
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 TIER IV, Inc.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "navigation.path", "announce.dismiss", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/twitter-embeds.js"></script>
+      
+        <script src="../javascripts/video-carousel.js"></script>
+      
+    
+  </body>
+</html>
